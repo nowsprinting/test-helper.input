@@ -133,7 +133,7 @@ jobs:
         if: ${{ matrix.octocov }}
 
       - name: Run octocov
-        uses: k1LoW/octocov-action@v1.5.1
+        uses: k1LoW/octocov-action@v1.5.2
         if: ${{ matrix.octocov }}
 
       - name: Upload test results

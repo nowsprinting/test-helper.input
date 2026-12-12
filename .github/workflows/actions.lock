@@ -27,7 +27,7 @@ workflows:
         - 'actions/checkout@v6.0.3'
         - 'actions/upload-artifact@v7.0.1'
         - 'game-ci/unity-test-runner@v5.0.0-beta.1'
-        - 'k1low/octocov-action@v1.5.1'
+        - 'k1low/octocov-action@v1.5.2'
         - 'nowsprinting/create-unity-project-action@v4.1.1'
 dependencies:
     'actions/cache@v5.0.5':
@@ -97,19 +97,19 @@ dependencies:
         commit: 'sha1-f7d28f891263d875d47ef34370e9e8dd6087e1ef'
         owner_id: 66185740
         repo_id: 225025427
-    'k1low/gh-setup@37dc37986ccadf532c61ca385342553333bbd648':
-        ref: 'v1.11.7'
-        commit: 'sha1-37dc37986ccadf532c61ca385342553333bbd648'
+    'k1low/gh-setup@5fb38d34ea857e5a942b6fe10f1723e55055f6c0':
+        ref: 'v1.11.9'
+        commit: 'sha1-5fb38d34ea857e5a942b6fe10f1723e55055f6c0'
         owner_id: 57114
         repo_id: 600697415
-    'k1low/octocov-action@v1.5.1':
-        ref: 'v1.5.1'
-        commit: 'sha1-b3b6ee60482a667950f87553abf1df63217235d9'
+    'k1low/octocov-action@v1.5.2':
+        ref: 'v1.5.2'
+        commit: 'sha1-a167dc0dee441b7ffc45e1b862ab55ec0d87f278'
         owner_id: 57114
         repo_id: 364387194
         uses:
             - 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3'
-            - 'k1low/gh-setup@37dc37986ccadf532c61ca385342553333bbd648'
+            - 'k1low/gh-setup@5fb38d34ea857e5a942b6fe10f1723e55055f6c0'
     'mikefarah/yq@v4.40.5':
         ref: 'v4.40.5'
         commit: 'sha1-dd648994340a5d03225d97abf19c9bf1086c3f07'
