@@ -42,10 +42,9 @@ jobs:
       matrix:
         unityVersion: # Available versions see: https://game.ci/docs/docker/versions
           - 2019.4.41f2
-          - 2022.3.62f3 # Non-Enterprise LTS
-          - 6000.0.82f1
-          - 6000.3.23f1
-          - &latest_unity_version 6000.6.0f1
+          - 6000.0.85f2 # Non-Enterprise LTS
+          - 6000.3.30f1
+          - &latest_unity_version 6000.7.0f1
         testMode:
           - All # run tests in editor
         include:
@@ -109,8 +108,14 @@ jobs:
       - name: Set license secret key
         run: echo "secret_key=UNITY_LICENSE_$(echo ${{ matrix.unityVersion }} | cut -c 1-4)" >> "$GITHUB_ENV"
 
+      - name: Make project path a git repository
+        run: git init -q
+        working-directory: ${{ env.CREATED_PROJECT_PATH }}
+        # game-ci/cli used by unity-test-runner fails with "not a git repository" unless projectPath is a git repository.
+        # Not using packageMode, because it creates a fresh project and loses the player settings and the test-framework upgrade above.
+
       - name: Run tests
-        uses: game-ci/unity-test-runner@v5.0.0-beta.1
+        uses: game-ci/unity-test-runner@v4.4.1
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           unityVersion: ${{ matrix.unityVersion }}  # Default is `auto`

@@ -199,8 +199,13 @@ namespace TestHelper.Input
         [SuppressMessage("ReSharper", "InconsistentNaming")]
         public virtual bool backButtonLeavesApp
         {
+#if UNITY_6000_7_OR_NEWER
+            get => UnityEngine.Application.backButtonLeavesApp;
+            set { UnityEngine.Application.backButtonLeavesApp = value; }
+#else
             get => UnityEngine.Input.backButtonLeavesApp;
             set { UnityEngine.Input.backButtonLeavesApp = value; }
+#endif
         }
 
         /// <inheritdoc/>
