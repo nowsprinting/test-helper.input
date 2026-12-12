@@ -108,6 +108,12 @@ jobs:
       - name: Set license secret key
         run: echo "secret_key=UNITY_LICENSE_$(echo ${{ matrix.unityVersion }} | cut -c 1-4)" >> "$GITHUB_ENV"
 
+      - name: Make project path a git repository
+        run: git init -q
+        working-directory: ${{ env.CREATED_PROJECT_PATH }}
+        # game-ci/cli used by unity-test-runner fails with "not a git repository" unless projectPath is a git repository.
+        # Not using packageMode, because it creates a fresh project and loses the player settings and the test-framework upgrade above.
+
       - name: Run tests
         uses: game-ci/unity-test-runner@v4.4.1
         with:
