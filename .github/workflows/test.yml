@@ -50,7 +50,7 @@ jobs:
         include:
           - unityVersion: *latest_unity_version
             octocov: true
-          - unityVersion: 6000.0.63f1 # "Error building Player because scripts are compiling" in 6000.0.64f1 and 6000.3.1f1
+          - unityVersion: *latest_unity_version
             testMode: Standalone  # run tests on player
 
     steps:
